@@ -98,7 +98,7 @@ Adds a variable to be smoothly interpolated between ticks. The interpolated valu
 **Please note** that interpolated variables will always be (at most) a frame behind the actual value of the input variable. Most of this time this makes no difference but it's not ideal if you're looking for frame-perfect gameplay.
 
 &nbsp;
-</details
+</details>
 
 <details><summary><code>.set_pause(state)</code></summary>
 &nbsp;
@@ -164,7 +164,7 @@ Sets the update frequency for the clock. This value should generally not change 
 Sets the time dilation multiplier. A value of `1.0` is no time dilation, `0.5` is half speed, `2.0` is double speed. Time dilation values cannot be set lower than `0.0`.
 
 &nbsp;
-</details
+</details>
 
 <details><summary><code>.get_time_dilation()</code></summary>
 &nbsp;
