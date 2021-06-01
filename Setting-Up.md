@@ -19,7 +19,7 @@ global.clock.tick();
 
 This ensures that the clock will update constantly and, if it needs to, execute code.
 
-Create a new object for the player and in its Create event we attach a method to the clock:
+Create a new object for the player and, in its Create event, we attach a method to the clock:
 
 ```GML
 ///Create Event of the player
