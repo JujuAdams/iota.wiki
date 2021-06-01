@@ -51,9 +51,11 @@ And that's it for basic operation! You can now change the framerate of your game
 
 ## Interpolation
 
-Now, let's say we have a high refreshrate screen. If your framerate is higher than the update frequency (which we set earlier to 60hz) then you might notice that the player doesn't move more smoothly despite the higher framerate. This is because the player's position is still only being updated 60 times a second via the clock.
+Now, let's say we have a high refresh rate screen. If your framerate is higher than the update frequency (which we set earlier to 60hz) then you might notice that the player doesn't move more smoothly despite the higher framerate. This is because the player's position is still only being updated 60 times a second via the clock.
 
-We can solve this with some "state interpolation". iota makes setting this up an easy process. Let's change the player code to the following:
+This problem also occurs when using time dilation, usually slowmo effects. In these cases, our screen's refresh rate hasn't changed _but_ the update frequency has decreased. Same issue, just different numbers changing.
+
+We can solve this juddering problem with some "state interpolation". iota makes setting this up an easy process. Let's change the player code to the following:
 
 ```
 ///Create Event of the player
@@ -76,3 +78,5 @@ global.clock.add_cycle_method(function()
 ///Draw Event of the player
 draw_circle(iota_x, iota_y, 20, false); //Use interpolated values for our position
 ```
+
+iota will now interpolate player motion between updates so that what we draw to the screen is smoother. Any continuous numeric value can be interpolated, including animation frames.
