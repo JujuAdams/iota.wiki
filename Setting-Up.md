@@ -36,12 +36,12 @@ global.clock.add_cycle_method(function()
 
 This function moves the player instance around depending on what direction the user is pressing on the keyboard. **We don't need to add anything to the Step event** because this function we've attached to the clock will be executed for us. Only one "cycle method" can be attached per instance so if we want to change what logic is being called by the clock then we should add it to this function.
 
+Finally, let's draw the player.
+
 ```GML
 ///Draw Event of the player
 draw_circle(x, y, 20, false);
 ```
-
-And let's draw the player as well.
 
 And that's it for basic operation! You can now change the framerate of your game to whatever you want and the player's movement speed won't change. If, for any reason, your game slows down then the game logic won't be running at a different rate.
 
