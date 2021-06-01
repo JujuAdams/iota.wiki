@@ -17,7 +17,7 @@ These two lines of code create a new clock and stores a reference to it in the v
 global.clock.tick();
 ```
 
-This ensure that the clock will update every frame and execute code when it needs to.
+This ensures that the clock will update every frame and, if it needs to, execute code.
 
 Create a new object for the player and in its Create event we attach a method to the clock:
 
