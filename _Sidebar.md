@@ -1,4 +1,4 @@
-[Home](https://github.com/JujuAdams/bulb/wiki)
+[Home](Home)
 
 -----
 
