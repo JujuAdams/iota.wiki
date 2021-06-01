@@ -95,7 +95,7 @@ Adds a variable to be automatically reset at the end of the first cycle per tick
 |outputVariableName|string         |Name of the variable to set to the interpolated value|
 |[scope]           |instance/struct|Scope to target when managing the variable. If no scope is specified, the instance/struct that called this function will be chosen as the scope|
 
-Adds a variable to be smoothly interpolated between ticks. The interpolated value is passed to the given output variable name. Interpolated variables are always updated every time `.tick()` is called, even if the clock does not need to execute any cycles. The variable's scope is typically determined by who calls `.variable_interpolate()`, though for structs you may need to specify the optional `[scope]` argument.
+Adds a variable to be smoothly interpolated between ticks. The interpolated value is passed to the given output variable name. Interpolated variables are always updated every time `.tick()` is called, even if the clock does not need to execute any cycles. The variables' scope is typically determined by who calls `.variable_interpolate()`, though for structs you may need to specify the optional `[scope]` argument.
 
 **Please note** that interpolated variables will always be (at most) a frame behind the actual value of the input variable. Most of this time this makes no difference but it's not ideal if you're looking for frame-perfect gameplay.
 
