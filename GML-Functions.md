@@ -35,7 +35,7 @@ A clock's `.tick()` should be called once every frame, probably in a persistent 
 |--------|--------|---------------------------------------------------------|
 |function|function|Function to add to the clock for execution for each cycle|
 
-Adds a function to be executed each cycle. The scope of the function added is determined by who calls `.add_cycle_method()`.
+Adds a function to be executed each cycle. The scope of the function added is determined by who calls `.add_cycle_method()`. Only one cycle method can be defined per instance/struct.
 
 &nbsp;
 </details>
@@ -49,7 +49,7 @@ Adds a function to be executed each cycle. The scope of the function added is de
 |--------|--------|-----------------------------------------------------------------|
 |function|function|Function to add to the clock for execution at the start of a tick|
 
-Adds a function to be executed at the start of a tick, before any cycle methods. Begin methods will *not* be executed if the clock doesn't need to execute any cycles at all. The scope of the function added is determined by who calls `.add_begin_method()`.
+Adds a function to be executed at the start of a tick, before any cycle methods. Begin methods will *not* be executed if the clock doesn't need to execute any cycles at all. The scope of the function added is determined by who calls `.add_begin_method()`. Only one begin method can be defined per instance/struct.
 
 &nbsp;
 </details>
@@ -63,7 +63,7 @@ Adds a function to be executed at the start of a tick, before any cycle methods.
 |--------|--------|---------------------------------------------------------------|
 |function|function|Function to add to the clock for execution at the end of a tick|
 
-Adds a function to be executed at the end of a tick, after all cycle methods. End methods will *not* be executed if the clock doesn't need to execute any cycles at all. The scope of the function added is determined by who calls `.add_end_method()`.
+Adds a function to be executed at the end of a tick, after all cycle methods. End methods will *not* be executed if the clock doesn't need to execute any cycles at all. The scope of the function added is determined by who calls `.add_end_method()`. Only one end method can be defined per instance/struct.
 
 &nbsp;
 </details>
