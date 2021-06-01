@@ -1,0 +1,78 @@
+## Basics
+
+The architecture of iota is centred around clocks. A clock is responsible for keeping track of when code should be executed. Instances (and structs) can attach methods to a clock and the clock will execute those methods at a fixed update frequency.
+
+Creating a clock is done using the [`new` keyword](https://www.yoyogames.com/en/blog/gamemaker-studio-2-dot-3-new-gml-features) introduced in GameMaker Studio 2.3:
+
+```
+///Create Event of the controller object
+global.clock = new iota_clock();
+global.clock.set_update_frequency(60);
+```
+
+These two lines of code create a new clock and stores a reference to it in the variable `global.clock`. We also set the update frequency of the clock to 60hz. In the Step event of a controller instance we'll call the `.tick()` method for the clock.
+
+```
+///Step Event of the controller object
+global.clock.tick();
+```
+
+This ensure that the clock will update every frame and execute code when it needs to.
+
+Create a new object for the player and in its Create event we attach a method to the clock:
+
+```
+///Create Event of the player
+
+//Attach a basic movement method to the clock
+global.clock.add_cycle_method(function()
+{
+    if (keyboard_check(vk_up)) y -= 4;
+    if (keyboard_check(vk_down)) y += 4;
+    if (keyboard_check(vk_left)) x -= 4;
+    if (keyboard_check(vk_right)) x += 4;
+});
+```
+
+This function moves the player instance around depending on what direction the user is pressing on the keyboard. **We don't need to add anything to the Step event** because this function we've attached to the clock will be executed for us.
+
+```
+///Draw Event of the player
+draw_circle(x, y, 20, false);
+```
+
+And let's draw the player as well.
+
+And that's it for basic operation! You can now change the framerate of your game to whatever you want and the player's movement speed won't change. If, for any reason, your game slows down then the game logic won't be running at a different rate.
+
+&nbsp;
+
+&nbsp;
+
+## Interpolation
+
+Now, let's say we have a high refreshrate screen. If your framerate is higher than the update frequency (which we set earlier to 60hz) then you might notice that the player doesn't move more smoothly despite the higher framerate. This is because the player's position is still only being updated 60 times a second via the clock.
+
+We can solve this with some "state interpolation". iota makes setting this up an easy process. Let's change the player code to the following:
+
+```
+///Create Event of the player
+
+//Set up position interpolation
+global.clock.variable_interpolate("x", "iota_x");
+global.clock.variable_interpolate("y", "iota_y");
+
+//Attach a basic movement method to the clock (this is unchanged from before)
+global.clock.add_cycle_method(function()
+{
+    if (keyboard_check(vk_up)) y -= 4;
+    if (keyboard_check(vk_down)) y += 4;
+    if (keyboard_check(vk_left)) x -= 4;
+    if (keyboard_check(vk_right)) x += 4;
+});
+```
+
+```
+///Draw Event of the player
+draw_circle(iota_x, iota_y, 20, false); //Use interpolated values for our position
+```
