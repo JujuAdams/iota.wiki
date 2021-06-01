@@ -10,4 +10,4 @@
 
 [GML Functions](GML-Functions)
 
-[Configuration](Configuration & Macros)
+[Configuration & Macros](Configuration)
