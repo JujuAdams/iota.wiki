@@ -10,7 +10,7 @@ global.clock = new iota_clock();
 global.clock.set_update_frequency(60);
 ```
 
-These two lines of code create a new clock and stores a reference to it in the variable `global.clock`. We also set the update frequency of the clock to 60hz. In the Step event of a controller instance we'll call the `.tick()` method for the clock.
+These two lines of code create a new clock and stores a reference to it in the variable `global.clock`. We also set the update frequency of the clock to 60hz which matches the default GameMaker framerate of 60FPS. In the Step event of a controller instance we'll call the `.tick()` method for the clock.
 
 ```GML
 ///Step Event of the controller object
