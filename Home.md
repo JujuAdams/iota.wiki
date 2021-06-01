@@ -1,6 +1,6 @@
 <h1 align="center">The iota Wiki</h1>
 
-<p align="center">v2.1.0</p>
+<p align="center">v2.1.1</p>
 
 &nbsp;
 
