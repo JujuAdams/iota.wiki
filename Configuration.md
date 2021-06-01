@@ -18,8 +18,9 @@ This script holds a few macros that customise the behaviour of iota. `__iota_con
 |`IOTA_MINIMUM_FRAMERATE`     |`15`                  |The minimum framerate that iota will run at. This ensures that *some* gameplay happens even if the engine is struggling along                                                                                                                                       |
 |`IOTA_ID_VARIABLE_NAME`      |`"__iota_unique_id__"`|Variable to set in structs/instances to record their unique iota ID. This allows iota to disambiguate clock children across multiple method types                                                                                                                   |
 
+&nbsp;
 
-Are three macros additional macros that are available for use inside iota methods. Outside of iota methods they will return `undefined`.
+Are three additional macros that are available for use inside iota methods. Outside of iota methods they will return `undefined`.
 
 |Macro                  |Purpose                                                                                                                                  |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
