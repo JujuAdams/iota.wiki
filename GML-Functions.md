@@ -35,7 +35,7 @@ A clock's `.tick()` should be called once every frame, probably in a persistent 
 |--------|--------|---------------------------------------------------------|
 |function|function|Function to add to the clock for execution for each cycle|
 
-Adds a function to be executed each cycle. The scope of the function added is determined by who calls `.add_cycle_method()`. Only one cycle method can be defined per instance/struct.
+Adds a function to be executed each cycle. The scope of the method passed into this function will persist, and only one cycle method can be defined per instance/struct.
 
 &nbsp;
 </details>
@@ -49,7 +49,7 @@ Adds a function to be executed each cycle. The scope of the function added is de
 |--------|--------|-----------------------------------------------------------------|
 |function|function|Function to add to the clock for execution at the start of a tick|
 
-Adds a function to be executed at the start of a tick, before any cycle methods. Begin methods will *not* be executed if the clock doesn't need to execute any cycles at all. The scope of the function added is determined by who calls `.add_begin_method()`. Only one begin method can be defined per instance/struct.
+Adds a function to be executed at the start of a tick, before any cycle methods. Begin methods will *not* be executed if the clock doesn't need to execute any cycles at all. The scope of the method passed into this function will persist, and only one begin method can be defined per instance/struct.
 
 &nbsp;
 </details>
@@ -63,37 +63,39 @@ Adds a function to be executed at the start of a tick, before any cycle methods.
 |--------|--------|---------------------------------------------------------------|
 |function|function|Function to add to the clock for execution at the end of a tick|
 
-Adds a function to be executed at the end of a tick, after all cycle methods. End methods will *not* be executed if the clock doesn't need to execute any cycles at all. The scope of the function added is determined by who calls `.add_end_method()`. Only one end method can be defined per instance/struct.
+Adds a function to be executed at the end of a tick, after all cycle methods. End methods will *not* be executed if the clock doesn't need to execute any cycles at all. The scope of the method passed into this function will persist, and only one end method can be defined per instance/struct.
 
 &nbsp;
 </details>
 
-<details><summary><code>.variable_momentary(variableName, resetValue)</code></summary>
+<details><summary><code>.variable_momentary(variableName, resetValue, [scope])</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
 
-|Name        |Datatype|Purpose                       |
-|------------|--------|------------------------------|
-|variableName|string  |Name of the variable to reset |
-|resetValue  |any     |Value to reset the variable to|
+|Name        |Datatype       |Purpose                       |
+|------------|---------------|------------------------------|
+|variableName|string         |Name of the variable to reset |
+|resetValue  |any            |Value to reset the variable to|
+|[scope]     |instance/struct|Scope to target when managing the variable. If no scope is specified, the instance/struct that called this function will be chosen as the scope|
 
-Adds a variable to be automatically reset at the end of the first cycle per tick. A momentary variable will only be reset if the clock needs to execute one or more cycles. The variable's scope is determined by who calls `.variable_momentary()`.
+Adds a variable to be automatically reset at the end of the first cycle per tick. A momentary variable will only be reset if the clock needs to execute one or more cycles. The variable's scope is typically determined by who calls `.variable_momentary()`, though for structs you may need to specify the optional `[scope]` argument.
 
 &nbsp;
 </details>
 
-<details><summary><code>.variable_interpolate(inputVariableName, outputVariableName)</code></summary>
+<details><summary><code>.variable_interpolate(inputVariableName, outputVariableName, [scope])</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
 
-|Name              |Datatype|Purpose                                              |
-|------------------|--------|-----------------------------------------------------|
-|inputVariableName |string  |Name of the variable to interpolate                  |
-|outputVariableName|string  |Name of the variable to set to the interpolated value|
+|Name              |Datatype       |Purpose                                              |
+|------------------|---------------|-----------------------------------------------------|
+|inputVariableName |string         |Name of the variable to interpolate                  |
+|outputVariableName|string         |Name of the variable to set to the interpolated value|
+|[scope]           |instance/struct|Scope to target when managing the variable. If no scope is specified, the instance/struct that called this function will be chosen as the scope|
 
-Adds a variable to be smoothly interpolated between ticks. The interpolated value is passed to the given output variable name. Interpolated variables are always updated every time `.tick()` is called, even if the clock does not need to execute any cycles. The variable's scope is determined by who calls `.variable_interpolate()`.
+Adds a variable to be smoothly interpolated between ticks. The interpolated value is passed to the given output variable name. Interpolated variables are always updated every time `.tick()` is called, even if the clock does not need to execute any cycles. The variable's scope is typically determined by who calls `.variable_interpolate()`, though for structs you may need to specify the optional `[scope]` argument.
 
 **Please note** that interpolated variables will always be (at most) a frame behind the actual value of the input variable. Most of this time this makes no difference but it's not ideal if you're looking for frame-perfect gameplay.
 
