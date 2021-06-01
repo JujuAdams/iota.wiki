@@ -43,7 +43,7 @@ Finally, let's draw the player.
 draw_circle(x, y, 20, false);
 ```
 
-And that's it for basic operation! You can now change the framerate of your game to whatever you want and the player's movement speed won't change. If, for any reason, your game slows down then the game logic won't be running at a different rate.
+And that's it for basic operation! You can now change the framerate of your game to whatever you want and the player's movement speed won't change. If, for any reason, your game slows down then the game logic won't be running at a different rate and gameplay won't be affected (though things might look a bit juddery).
 
 There is a big caveat with iota, however, and that's that many native GameMaker behaviours won't work properly with iota. This includes `speed`, `image_speed`, path-following and so on - anything that GameMaker automatically updates for us between frames. It's not a big deal to write custom code to work around this limitation, but it's a limitation nonetheless.
 
