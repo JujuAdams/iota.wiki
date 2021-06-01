@@ -4,7 +4,7 @@ The architecture of iota is centred around clocks. A clock is responsible for ke
 
 Creating a clock is done using the [`new` keyword](https://www.yoyogames.com/en/blog/gamemaker-studio-2-dot-3-new-gml-features) introduced in GameMaker Studio 2.3:
 
-```
+```GML
 ///Create Event of the controller object
 global.clock = new iota_clock();
 global.clock.set_update_frequency(60);
@@ -12,7 +12,7 @@ global.clock.set_update_frequency(60);
 
 These two lines of code create a new clock and stores a reference to it in the variable `global.clock`. We also set the update frequency of the clock to 60hz. In the Step event of a controller instance we'll call the `.tick()` method for the clock.
 
-```
+```GML
 ///Step Event of the controller object
 global.clock.tick();
 ```
@@ -21,7 +21,7 @@ This ensure that the clock will update every frame and execute code when it need
 
 Create a new object for the player and in its Create event we attach a method to the clock:
 
-```
+```GML
 ///Create Event of the player
 
 //Attach a basic movement method to the clock
@@ -36,7 +36,7 @@ global.clock.add_cycle_method(function()
 
 This function moves the player instance around depending on what direction the user is pressing on the keyboard. **We don't need to add anything to the Step event** because this function we've attached to the clock will be executed for us.
 
-```
+```GML
 ///Draw Event of the player
 draw_circle(x, y, 20, false);
 ```
@@ -59,7 +59,7 @@ This problem also occurs when using time dilation, usually slowmo effects. In th
 
 We can solve this juddering problem with some "state interpolation". iota makes setting this up an easy process. Let's change the player code to the following:
 
-```
+```GML
 ///Create Event of the player
 
 //Set up position interpolation
@@ -76,7 +76,7 @@ global.clock.add_cycle_method(function()
 });
 ```
 
-```
+```GML
 ///Draw Event of the player
 draw_circle(iota_x, iota_y, 20, false); //Use interpolated values for our position
 ```
