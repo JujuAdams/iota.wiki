@@ -118,7 +118,9 @@ Adds a variable to be smoothly interpolated between ticks. The interpolated valu
 
 Adds a method to be executed after the given number of milliseconds have passed for this clock. The scope of the method is maintained. If the instance/struct attached to the method is removed, the method will not execute. iota alarms respect time dilation and pausing.
 
-**N.B.** Changing a clock's update frequency will cause alarms to desynchronise
+The returned struct has a public method called `.Cancel()` which, when executed, will cancel the alarm and prevent it from ever being executed.
+
+**N.B.** Changing a clock's update frequency will cause alarms to desynchronise.
 
 &nbsp;
 </details>
@@ -135,7 +137,9 @@ Adds a method to be executed after the given number of milliseconds have passed 
 
 Adds a method to be executed after the given number of cycles have passed for this clock. The scope of the method is maintained. If the instance/struct attached to the method is removed, the method will not execute. iota alarms respect time dilation and pausing.
 
-**N.B.** Changing a clock's update frequency will cause alarms to desynchronise
+The returned struct has a public method called `.Cancel()` which, when executed, will cancel the alarm and prevent it from ever being executed.
+
+**N.B.** Changing a clock's update frequency will cause alarms to desynchronise.
 
 &nbsp;
 </details>
