@@ -125,7 +125,7 @@ The returned struct has a public method called `.Cancel()` which, when executed,
 &nbsp;
 </details>
 
-<details><summary><code>.add_alarm_cycles(milliseconds, method)</code></summary>
+<details><summary><code>.add_alarm_cycles(cycles, method)</code></summary>
 &nbsp;
 
 **Returns:** Struct, an instance of `__iot_class_alarm`
