@@ -104,6 +104,22 @@ Adds a variable to be smoothly interpolated between ticks. The interpolated valu
 &nbsp;
 </details>
 
+<details><summary><code>.variable_interpolate_angle(inputVariableName, outputVariableName, [scope])</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name              |Datatype       |Purpose                                              |
+|------------------|---------------|-----------------------------------------------------|
+|inputVariableName |string         |Name of the variable to interpolate                  |
+|outputVariableName|string         |Name of the variable to set to the interpolated value|
+|[scope]           |instance/struct|Scope to target when managing the variable. If no scope is specified, the instance/struct that called this function will be chosen as the scope|
+
+As above, but the value is interpolated as an angle measured in degrees. The output value will be an angle from -360 to +360.
+
+&nbsp;
+</details>
+
 
 
 <details><summary><code>.add_alarm(milliseconds, method)</code></summary>
